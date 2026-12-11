@@ -1,0 +1,61 @@
+/*
+ * Dark-theme overrides of the tokens declared in variables.scss.
+ * Reference: Solarized palette (base03/base02/...).
+ */
+
+:root {
+    /* Solarized Palette Reference:
+     * base03:  #002b36 | base02:  #073642 | base01: #586e75 | base00: #657b83
+     * base0:   #839496 | base1:   #93a1a1 | base2:  #eee8d5 | base3:  #fdf6e3
+     * yellow:  #b58900 | orange:  #cb4b16 | red:    #dc322f | magenta: #d33682
+     * violet:  #6c71c4 | blue:    #268bd2 | cyan:   #2aa198 | green:  #859900
+     */
+
+    /* Brand / Primary */
+    --o-cheat-primary: #b58900;
+    --o-cheat-primary-hover: #cb9a00;
+    --o-cheat-primary-subtle: rgba(181, 137, 0, 0.16);
+
+    /* Surfaces */
+    --o-cheat-bg-app: #002b36;       /* base03 - deepest background */
+    --o-cheat-bg-surface: #073642;   /* base02 - cards, toolbars, inputs */
+    --o-cheat-bg-subtle: #0a3f4d;    /* slightly lifted base02 - headers, code blocks */
+    --o-cheat-bg-stripe: #04313c;    /* subtle step between base03 & base02 - zebra rows */
+    --o-cheat-bg-muted: #0d4857;     /* muted pills / false states */
+    --o-cheat-bg-badge: #115162;     /* tags & progress tracks */
+
+    /* Text */
+    --o-cheat-text-strong: #fdf6e3;  /* base3 - highest emphasis */
+    --o-cheat-text-primary: #eee8d5; /* base2 - primary body text */
+    --o-cheat-text-secondary: #93a1a1; /* base1 - secondary content */
+    --o-cheat-text-label: #93a1a1;   /* base1 - field labels */
+    --o-cheat-text-muted: #839496;   /* base0 - metadata, tabs, headers */
+    --o-cheat-text-faint: #657b83;   /* base00 - neutralized, placeholders */
+    --o-cheat-text-empty: #586e75;   /* base01 - empty dashes/values */
+    --o-cheat-text-inverse: #fdf6e3; /* base3 - text on primary buttons/badges */
+
+    /* Borders & Shadows */
+    --o-cheat-border-control: #215968;
+    --o-cheat-border-pill: #1b4d5a;
+    --o-cheat-border-divider: #14424e;
+    --o-cheat-border-row: #0e3d49;
+    --o-cheat-border-alpha-strong: rgba(147, 161, 161, 0.22);
+    --o-cheat-border-alpha: rgba(147, 161, 161, 0.16);
+    --o-cheat-border-alpha-subtle: rgba(147, 161, 161, 0.12);
+    --o-cheat-shadow-card: rgba(0, 18, 23, 0.45);
+
+    /* Semantic / Status */
+    --o-cheat-error-bg: rgba(220, 50, 47, 0.14);
+    --o-cheat-error-border: rgba(220, 50, 47, 0.4);
+    --o-cheat-error-accent: #dc322f;
+    --o-cheat-error-text: #f28b89;
+    --o-cheat-success-bg: rgba(133, 153, 0, 0.18);
+    --o-cheat-success-text: #b5cc18;
+    --o-cheat-warning-accent: #b58900;
+
+    /* DnD & Selection States */
+    --o-cheat-dnd-bg: transparent;
+    --o-cheat-dnd-active-bg: rgba(181, 137, 0, 0.22);
+    --o-cheat-dnd-active-border: #b58900;
+    --o-cheat-selection-bg: rgba(181, 137, 0, 0.18);
+}

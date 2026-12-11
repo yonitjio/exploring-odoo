@@ -1,0 +1,22 @@
+/* Component-specific styles for the patched default renderer.
+ * Tokens and outer shell layout live in variables.scss and view_editor.scss.
+ */
+
+.o_pvr_canvas.o_pvr_design {
+    user-select: none;
+
+    [data-pv-node] {
+        cursor: crosshair;
+    }
+
+    [data-pv-node]:hover {
+        outline: 2px dashed var(--o-cheat-primary-hover);
+        outline-offset: -2px;
+    }
+
+    [data-pv-node].o_pvr_selected {
+        outline: 2px solid var(--o-cheat-primary);
+        outline-offset: -2px;
+        background-color: var(--o-cheat-selection-bg);
+    }
+}

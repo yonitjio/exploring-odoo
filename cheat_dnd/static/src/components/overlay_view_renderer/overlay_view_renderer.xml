@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Demo 3: Transparent Overlay Strategy (Strategy 3).
+         The Odoo `<View>` is mounted completely unmodified (no patches on
+         ArchParser, Renderer, or Controller). A transparent overlay captures events and maps (X, Y) coordinates to XML nodes.
+     -->
+
+    <t t-name="cheat_dnd.OverlayViewRenderer">
+        <div class="o_ovr_action o_ve_action">
+            <div class="o_ve_toolbar">
+                <div class="o_ve_toolbar_title">
+                    <h5>Transparent Overlay</h5>
+                    <small>The view below is completely untouched. An overlay captures events and maps (X, Y) coordinates to XML nodes.</small>
+                </div>
+                <label class="o_ve_toolbar_item">
+                    <span class="o_ve_toolbar_label">Model</span>
+                    <select class="o_ve_select" t-model.proxy="this.state.resModel" t-on-change="() => this.onModelChange()">
+                        <option t-foreach="this.models" t-as="item" t-key="item.model"
+                            t-att-value="item.model" t-out="item.label"/>
+                    </select>
+                </label>
+                <label class="o_ve_toolbar_item">
+                    <span class="o_ve_toolbar_label">View type</span>
+                    <select class="o_ve_select" t-model.proxy="this.state.viewType" t-on-change="() => this.onViewTypeChange()">
+                        <option t-foreach="this.viewTypes" t-as="item" t-key="item.type"
+                            t-att-value="item.type" t-out="item.label"/>
+                    </select>
+                </label>
+                <button type="button" class="o_ve_action_button"
+                    t-on-click="() => this.reload()">Reload</button>
+            </div>
+
+            <div class="o_ve_error" t-if="this.state.error" t-out="this.state.error"/>
+            <div class="o_ve_meta" t-if="this.state.meta" t-out="this.state.meta"/>
+
+            <div class="o_ve_body">
+                <div class="o_ovr_canvas o_ve_canvas"
+                    t-ref="this.canvasRef"
+                    t-on-scroll="() => this.syncHighlightBoxes()">
+
+                    <div class="o_ovr_stage" t-ref="this.stageRef">
+                        <!-- Layer A: Untouched real Odoo View -->
+                        <div class="o_ovr_view_layer"
+                            t-ref="this.viewContainerRef"
+                            t-on-focusin.capture="(ev) => this.onUnderlyingFocusIn(ev)">
+                            <t t-if="this.state.ready">
+                                <View t-if="this.state.viewType === 'form'"
+                                    t-props="this.viewProps"/>
+                                <View t-else="" t-props="this.viewProps"/>
+                            </t>
+                        </div>
+
+                        <!-- Layer B: Transparent interactive overlay -->
+                        <div class="o_ovr_overlay"
+                            t-if="this.state.ready"
+                            t-on-pointermove.capture.prevent.stop="(ev) => this.onOverlayPointerMove(ev)"
+                            t-on-pointerleave.capture.prevent.stop="() => this.onOverlayPointerLeave()"
+                            t-on-pointerdown.capture.prevent.stop="(ev) => this.onOverlayPointerDown(ev)"
+                            t-on-click.capture.prevent.stop=""
+                            t-on-dblclick.capture.prevent.stop="">
+
+                            <!-- Hover highlight box drawn on the overlay -->
+                            <div t-if="this.overlayState.hoverBox"
+                                class="o_ovr_box o_ovr_box_hover"
+                                t-att-style="this.boxStyle(this.overlayState.hoverBox)">
+                            </div>
+
+                            <!-- Selected highlight box drawn on the overlay -->
+                            <div t-if="this.overlayState.selectedBox"
+                                class="o_ovr_box o_ovr_box_selected"
+                                t-att-style="this.boxStyle(this.overlayState.selectedBox)">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <aside class="o_ve_inspector">
+                    <div class="o_ve_inspector_head">
+                        <h6>XML inspector</h6>
+                        <span t-out="this.nodeCount + ' nodes'"/>
+                    </div>
+                    <t t-if="this.selectedNode">
+                        <div class="o_ve_selected_head">
+                            <span class="o_ve_badge" t-out="this.selectedNode.tag"/>
+                            <code t-out="this.selectedNode.path"/>
+                        </div>
+                        <table class="o_ve_attrs" t-if="this.selectedNode.attrs.length">
+                            <tbody>
+                                <tr t-foreach="this.selectedNode.attrs" t-as="pair" t-key="pair[0]">
+                                    <th t-out="pair[0]"/>
+                                    <td t-out="pair[1]"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <pre class="o_ve_xml" t-out="this.selectedNode.xml"/>
+                    </t>
+                    <p t-else="" class="o_ve_hint">
+                        Move the cursor over the overlay and click any field, group, tab, or button to inspect its XML node.
+                    </p>
+                </aside>
+            </div>
+        </div>
+    </t>
+</templates>

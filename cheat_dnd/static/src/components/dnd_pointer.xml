@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Demo 2: raw Pointer Events + setPointerCapture + XY-offset math. Logic: dnd_pointer.js. -->
+    <t t-name="cheat_dnd.DndPointer">
+        <div class="card h-100 shadow-sm">
+            <div class="card-header">
+                <h5 class="mb-0">2. Custom Pointer Handler</h5>
+                <small>Pointer Events + setPointerCapture + XY-offset math</small>
+            </div>
+            <div class="card-body">
+                <div t-ref="this.listRef" class="list-group dnd-pointer-list">
+                    <t t-foreach="this.state.todos" t-as="todo" t-key="todo.id">
+                        <div
+                            class="o_draggable_todo list-group-item d-flex align-items-center justify-content-between dnd-item user-select-none"
+                            t-att-data-index="todo_index"
+                            t-att-class="{ 'dnd-pointer-active shadow': this.state.draggingIndex === todo_index }"
+                            t-att-style="this.state.draggingIndex === todo_index ? `transform: translate(${this.state.offsetX}px, ${this.state.offsetY}px); z-index: 10;` : ''"
+                            t-on-pointerdown="(ev) => this.onPointerDown(ev, todo_index)"
+                            t-on-pointermove="(ev) => this.onPointerMove(ev, todo_index)"
+                            t-on-pointerup="(ev) => this.onPointerUp(ev, todo_index)"
+                            t-on-pointercancel="(ev) => this.onPointerCancel(ev, todo_index)"
+                            t-on-lostpointercapture="(ev) => this.onPointerCancel(ev, todo_index)"
+                        >
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="fa fa-bars text-muted"/>
+                                <input
+                                    type="checkbox"
+                                    class="form-check-input mt-0"
+                                    t-att-checked="todo.done"
+                                    t-on-change="() => this.toggleDone(todo)"
+                                />
+                                <span
+                                    t-att-class="{ 'text-decoration-line-through text-muted': todo.done }"
+                                    t-out="todo.title"
+                                />
+                            </div>
+                            <span class="badge bg-light text-dark border">#<t t-out="todo_index + 1"/></span>
+                        </div>
+                    </t>
+                </div>
+            </div>
+            <div class="card-footer dnd-footer">
+                <div
+                    t-ref="this.trashRef"
+                    class="dnd-trash-zone"
+                    t-att-class="{ 'dnd-trash-active': this.state.trashActive }"
+                >
+                    <i class="fa fa-trash-o"/> Drop here to delete
+                </div>
+                <button
+                    type="button"
+                    class="btn btn-sm btn-outline-secondary"
+                    t-on-click="() => this.reset()"
+                >Reset</button>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,57 @@
+/* Component-specific styles for Strategy 3: Transparent Overlay Renderer.
+ * Tokens and outer shell layout live in variables.scss and view_editor.scss.
+ */
+
+.o_ovr_stage {
+    position: relative;
+    min-height: 100%;
+}
+
+.o_ovr_view_layer {
+    user-select: none;
+}
+
+.o_ovr_overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1100;
+    cursor: crosshair;
+    background: transparent;
+}
+
+.o_ovr_box {
+    position: absolute;
+    pointer-events: none;
+    box-sizing: border-box;
+    transition: top 0.04s ease-out, left 0.04s ease-out, width 0.04s ease-out, height 0.04s ease-out;
+}
+
+.o_ovr_box_hover {
+    outline: 2px dashed var(--o-cheat-primary-hover);
+    background-color: rgba(135, 90, 123, 0.05);
+}
+
+.o_ovr_box_selected {
+    outline: 2px solid var(--o-cheat-primary);
+    background-color: var(--o-cheat-selection-bg);
+}
+
+.o_ovr_box_tag {
+    position: absolute;
+    top: -18px;
+    left: -2px;
+    padding: 1px 6px;
+    border-radius: 3px 3px 0 0;
+    background-color: var(--o-cheat-primary);
+    color: var(--o-cheat-text-inverse);
+    font-family: monospace;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.o_ovr_box_hover .o_ovr_box_tag {
+    background-color: var(--o-cheat-primary-hover);
+    opacity: 0.9;
+}

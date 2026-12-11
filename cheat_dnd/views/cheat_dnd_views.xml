@@ -1,0 +1,36 @@
+<odoo>
+    <data>
+        <!-- Client actions: one per demo entry point, matched by `tag`
+             to the registry.category("actions") registrations in the JS. -->
+        <record model="ir.actions.client" id="action_cheat_dnd">
+            <field name="name">DnD</field>
+            <field name="tag">cheat_dnd</field>
+        </record>
+
+        <record model="ir.actions.client" id="action_custom_renderer">
+            <field name="name">Custom Renderer</field>
+            <field name="tag">custom_view_renderer</field>
+        </record>
+
+        <record model="ir.actions.client" id="action_patched_renderer">
+            <field name="name">Patched Renderer</field>
+            <field name="tag">patched_view_renderer</field>
+        </record>
+
+        <record model="ir.actions.client" id="action_overlay_renderer">
+            <field name="name">Overlay Renderer</field>
+            <field name="tag">overlay_view_renderer</field>
+        </record>
+
+        <menuitem name="DnD" id="cheat_dnd_menu_top" parent="cheat_module.cheat_menu_root"
+            sequence="300" />
+        <menuitem name="DnD" id="cheat_dnd_menu" parent="cheat_dnd_menu_top"
+            action="action_cheat_dnd" sequence="10" />
+        <menuitem name="Custom Renderer" id="cheat_custom_renderer_menu" parent="cheat_dnd_menu_top"
+            action="action_custom_renderer" sequence="20" />
+        <menuitem name="Patched Renderer" id="cheat_patched_renderer_menu" parent="cheat_dnd_menu_top"
+            action="action_patched_renderer" sequence="30" />
+        <menuitem name="Overlay Renderer" id="cheat_overlay_renderer_menu" parent="cheat_dnd_menu_top"
+            action="action_overlay_renderer" sequence="40" />
+    </data>
+</odoo>

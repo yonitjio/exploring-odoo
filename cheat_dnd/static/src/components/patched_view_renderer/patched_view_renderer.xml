@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Client action of the demonstration (Layer 3: the Controller).
+         Patches close remaining entry points and mark the root element so the
+         stylesheet can neutralize the control panel. -->
+    <t t-name="cheat_dnd.PatchedViewRenderer">
+        <div class="o_pvr_action o_ve_action">
+            <div class="o_ve_toolbar">
+                <div class="o_ve_toolbar_title">
+                    <h5>Default Renderer with Patches and Inheritance</h5>
+                    <small>The view below is a real Odoo view. Patches make it read-only and selectable.</small>
+                </div>
+                <label class="o_ve_toolbar_item">
+                    <span class="o_ve_toolbar_label">Model</span>
+                    <select class="o_ve_select" t-model.proxy="this.state.resModel" t-on-change="() => this.onModelChange()">
+                        <option t-foreach="this.models" t-as="item" t-key="item.model"
+                            t-att-value="item.model" t-out="item.label"/>
+                    </select>
+                </label>
+                <label class="o_ve_toolbar_item">
+                    <span class="o_ve_toolbar_label">View type</span>
+                    <select class="o_ve_select" t-model.proxy="this.state.viewType" t-on-change="() => this.onViewTypeChange()">
+                        <option t-foreach="this.viewTypes" t-as="item" t-key="item.type"
+                            t-att-value="item.type" t-out="item.label"/>
+                    </select>
+                </label>
+                <button type="button" class="o_ve_action_button"
+                    t-on-click="() => this.reload()">Reload</button>
+            </div>
+
+            <div class="o_ve_error" t-if="this.state.error" t-out="this.state.error"/>
+            <div class="o_ve_meta" t-if="this.state.meta" t-out="this.state.meta"/>
+
+            <div class="o_ve_body">
+                <div class="o_pvr_canvas o_pvr_design o_ve_canvas"
+                    t-on-click.capture="(ev) => this.onCanvasClick(ev)"
+                    t-on-pointerup.capture="(ev) => this.onCanvasClick(ev)">
+                    <t t-if="this.state.ready">
+                        <View t-if="this.state.viewType === 'form'"
+                            t-props="this.formViewProps"/>
+                        <View t-else="" t-props="this.listViewProps"/>
+                    </t>
+                </div>
+
+                <aside class="o_ve_inspector">
+                    <div class="o_ve_inspector_head">
+                        <h6>XML inspector</h6>
+                        <span t-out="this.nodeCount + ' nodes'"/>
+                    </div>
+                    <t t-if="this.selectedNode">
+                        <div class="o_ve_selected_head">
+                            <span class="o_ve_badge" t-out="this.selectedNode.tag"/>
+                            <code t-out="this.selectedNode.path"/>
+                        </div>
+                        <table class="o_ve_attrs" t-if="this.selectedNode.attrs.length">
+                            <tbody>
+                                <tr t-foreach="this.selectedNode.attrs" t-as="pair" t-key="pair[0]">
+                                    <th t-out="pair[0]"/>
+                                    <td t-out="pair[1]"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <pre class="o_ve_xml" t-out="this.selectedNode.xml"/>
+                    </t>
+                    <p t-else="" class="o_ve_hint">
+                        Click a field, a group, a tab or a button in the view to select its XML node.
+                    </p>
+                </aside>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,408 @@
+/* 
+ * Component-specific styles for the standalone read-only renderer.
+ * Tokens and outer shell layout live in variables.scss and view_editor.scss.
+ */
+
+/* form */
+
+.o_cvr_rendered {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.o_cvr_form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background-color: var(--o-cheat-bg-surface);
+    border: 1px solid var(--o-cheat-border-alpha);
+    border-radius: 6px;
+    box-shadow: 0 1px 2px var(--o-cheat-shadow-card);
+    overflow: hidden;
+}
+
+.o_cvr_header,
+.o_cvr_footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background-color: var(--o-cheat-bg-subtle);
+    border-bottom: 1px solid var(--o-cheat-border-alpha-subtle);
+}
+
+.o_cvr_footer {
+    border-bottom: 0;
+    border-top: 1px solid var(--o-cheat-border-alpha-subtle);
+}
+
+.o_cvr_sheet {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px 24px 24px;
+}
+
+.o_cvr_block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.o_cvr_group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.o_cvr_group_columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 8px 32px;
+}
+
+.o_cvr_field {
+    display: grid;
+    grid-template-columns: minmax(120px, 34%) 1fr;
+    align-items: baseline;
+    gap: 8px;
+    padding: 3px 0;
+}
+
+.o_cvr_field_inline {
+    display: inline;
+}
+
+.o_cvr_field_label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--o-cheat-text-label);
+    overflow-wrap: anywhere;
+}
+
+.o_cvr_field_value {
+    font-size: 14px;
+    color: var(--o-cheat-text-strong);
+    min-height: 20px;
+    overflow-wrap: anywhere;
+}
+
+.o_cvr_field_inline .o_cvr_field_value {
+    display: inline;
+}
+
+.o_cvr_label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--o-cheat-text-label);
+}
+
+.o_cvr_value_text {
+    white-space: pre-wrap;
+}
+
+.o_cvr_html {
+    white-space: normal;
+}
+
+.o_cvr_muted {
+    color: var(--o-cheat-text-faint);
+    font-size: 12px;
+}
+
+.o_cvr_empty {
+    color: var(--o-cheat-text-empty);
+}
+
+.o_cvr_json {
+    margin: 0;
+    padding: 8px;
+    max-height: 220px;
+    overflow: auto;
+    background-color: var(--o-cheat-bg-subtle);
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: pre-wrap;
+}
+
+/* widgets */
+
+.o_cvr_statusbar {
+    display: flex;
+    flex-wrap: wrap;
+    border: 1px solid var(--o-cheat-border-pill);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.o_cvr_statusbar_item {
+    padding: 6px 14px;
+    font-size: 12px;
+    color: var(--o-cheat-text-label);
+    background-color: var(--o-cheat-bg-surface);
+    border-right: 1px solid var(--o-cheat-border-divider);
+}
+
+.o_cvr_statusbar_item:last-child {
+    border-right: 0;
+}
+
+.o_cvr_statusbar_item_active {
+    background-color: var(--o-cheat-primary);
+    color: var(--o-cheat-text-inverse);
+    font-weight: 600;
+}
+
+.o_cvr_choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.o_cvr_choice {
+    padding: 3px 10px;
+    border: 1px solid var(--o-cheat-border-pill);
+    border-radius: 12px;
+    font-size: 12px;
+    color: var(--o-cheat-text-muted);
+}
+
+.o_cvr_choice_active {
+    border-color: var(--o-cheat-primary);
+    background-color: var(--o-cheat-primary-subtle);
+    color: var(--o-cheat-primary);
+    font-weight: 600;
+}
+
+.o_cvr_badge,
+.o_cvr_tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background-color: var(--o-cheat-bg-badge);
+    color: var(--o-cheat-text-secondary);
+    font-size: 12px;
+}
+
+.o_cvr_boolean {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.o_cvr_boolean_true {
+    background-color: var(--o-cheat-success-bg);
+    color: var(--o-cheat-success-text);
+}
+
+.o_cvr_boolean_false {
+    background-color: var(--o-cheat-bg-muted);
+    color: var(--o-cheat-text-muted);
+}
+
+.o_cvr_priority {
+    letter-spacing: 2px;
+    color: var(--o-cheat-warning-accent);
+}
+
+.o_cvr_progress {
+    position: relative;
+    height: 20px;
+    border-radius: 10px;
+    background-color: var(--o-cheat-bg-badge);
+    overflow: hidden;
+}
+
+.o_cvr_progress_bar {
+    position: absolute;
+    inset: 0 auto 0 0;
+    background-color: var(--o-cheat-primary);
+}
+
+.o_cvr_progress_label {
+    position: relative;
+    display: block;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--o-cheat-text-inverse);
+}
+
+.o_cvr_button {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border: 1px solid var(--o-cheat-border-control);
+    border-radius: 4px;
+    background-color: var(--o-cheat-bg-subtle);
+    color: var(--o-cheat-text-secondary);
+    font-size: 13px;
+    cursor: default;
+}
+
+.o_cvr_button_special {
+    border-color: var(--o-cheat-primary);
+    color: var(--o-cheat-primary);
+    font-weight: 600;
+}
+
+.o_cvr_separator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 0 4px;
+    border-top: 1px solid var(--o-cheat-border-divider);
+    padding-top: 8px;
+}
+
+.o_cvr_separator_label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--o-cheat-text-muted);
+}
+
+.o_cvr_neutralized {
+    font-family: monospace;
+    font-size: 12px;
+    color: var(--o-cheat-text-faint);
+}
+
+/* notebook */
+
+.o_cvr_notebook {
+    border-top: 1px solid var(--o-cheat-border-divider);
+    padding-top: 8px;
+}
+
+.o_cvr_tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    border-bottom: 1px solid var(--o-cheat-border-divider);
+}
+
+.o_cvr_tab {
+    padding: 8px 14px;
+    font-size: 13px;
+    color: var(--o-cheat-text-muted);
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    user-select: none;
+}
+
+.o_cvr_tab:hover {
+    color: var(--o-cheat-primary);
+}
+
+.o_cvr_tab_active {
+    color: var(--o-cheat-primary);
+    border-bottom-color: var(--o-cheat-primary);
+    font-weight: 600;
+}
+
+.o_cvr_tab:focus-visible {
+    outline: 2px solid var(--o-cheat-primary);
+    outline-offset: -2px;
+}
+
+.o_cvr_panel {
+    display: none;
+    padding-top: 12px;
+}
+
+.o_cvr_panel_active {
+    display: block;
+}
+
+/* list */
+
+.o_cvr_list {
+    background-color: var(--o-cheat-bg-surface);
+    border: 1px solid var(--o-cheat-border-alpha);
+    border-radius: 6px;
+    overflow: auto;
+}
+
+.o_cvr_list_caption:empty {
+    display: none;
+}
+
+.o_cvr_list_caption {
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--o-cheat-border-divider);
+}
+
+.o_cvr_list_grid {
+    display: flex;
+    flex-direction: column;
+    min-width: min-content;
+}
+
+.o_cvr_list_row {
+    display: grid;
+    grid-template-columns: repeat(var(--o-cvr-columns, 1), minmax(120px, 1fr));
+    border-bottom: 1px solid var(--o-cheat-border-row);
+}
+
+.o_cvr_list_row:last-child {
+    border-bottom: 0;
+}
+
+.o_cvr_list_row_odd {
+    background-color: var(--o-cheat-bg-stripe);
+}
+
+.o_cvr_list_header {
+    background-color: var(--o-cheat-bg-subtle);
+    font-weight: 600;
+    position: sticky;
+    top: 0;
+}
+
+.o_cvr_list_cell {
+    padding: 8px 12px;
+    font-size: 13px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.o_cvr_list_header_cell {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--o-cheat-text-muted);
+}
+
+.o_cvr_notice {
+    padding: 16px;
+    border: 1px dashed var(--o-cheat-border-control);
+    border-radius: 6px;
+    background-color: var(--o-cheat-bg-stripe);
+    color: var(--o-cheat-text-muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+/* selection */
+
+.o_cvr_rendered [data-cvr-node] {
+    cursor: pointer;
+}
+
+.o_cvr_rendered [data-cvr-node]:hover {
+    outline: 2px dashed var(--o-cheat-primary-hover);
+    outline-offset: -2px;
+}
+
+.o_cvr_node_selected {
+    outline: 2px solid var(--o-cheat-primary);
+    outline-offset: -2px;
+    background-color: var(--o-cheat-selection-bg);
+}

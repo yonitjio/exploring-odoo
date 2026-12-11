@@ -1,0 +1,56 @@
+/*
+ * Theme tokens for the cheat_dnd demo.
+ * Used by: dnd_demo.scss, view_editor.scss, custom_view_renderer.scss,
+ * overlay_view_renderer.scss, patched_view_renderer.scss.
+ * Dark overrides live in variables.dark.scss.
+ */
+
+:root {
+    /* Brand / Primary */
+    --o-cheat-primary: #875a7b;
+    --o-cheat-primary-hover: #714a66;
+    --o-cheat-primary-subtle: #f3ecf3;
+
+    /* Surfaces */
+    --o-cheat-bg-app: #f4f5f7;
+    --o-cheat-bg-surface: #ffffff;
+    --o-cheat-bg-subtle: #f8fafc;
+    --o-cheat-bg-stripe: #fbfcfd;
+    --o-cheat-bg-muted: #f3f4f6;
+    --o-cheat-bg-badge: #eef1f6;
+
+    /* Text */
+    --o-cheat-text-strong: #111827;
+    --o-cheat-text-primary: #1f2937;
+    --o-cheat-text-secondary: #374151;
+    --o-cheat-text-label: #4b5563;
+    --o-cheat-text-muted: #6b7280;
+    --o-cheat-text-faint: #9ca3af;
+    --o-cheat-text-empty: #d1d5db;
+    --o-cheat-text-inverse: #ffffff;
+
+    /* Borders & Shadows */
+    --o-cheat-border-control: #cbd5e1;
+    --o-cheat-border-pill: #d7dce3;
+    --o-cheat-border-divider: #e5e7eb;
+    --o-cheat-border-row: #eef1f6;
+    --o-cheat-border-alpha-strong: rgba(0, 0, 0, 0.12);
+    --o-cheat-border-alpha: rgba(0, 0, 0, 0.1);
+    --o-cheat-border-alpha-subtle: rgba(0, 0, 0, 0.08);
+    --o-cheat-shadow-card: rgba(0, 0, 0, 0.05);
+
+    /* Semantic / Status */
+    --o-cheat-error-bg: #fdf2f2;
+    --o-cheat-error-border: #f3b8b8;
+    --o-cheat-error-accent: #d9534f;
+    --o-cheat-error-text: #8a2c2a;
+    --o-cheat-success-bg: #e6f4ea;
+    --o-cheat-success-text: #1e6b3a;
+    --o-cheat-warning-accent: #d99a1b;
+
+    /* DnD & Selection States */
+    --o-cheat-dnd-bg: transparent;
+    --o-cheat-dnd-active-bg: rgba(135, 90, 123, 0.14);
+    --o-cheat-dnd-active-border: #875a7b;
+    --o-cheat-selection-bg: rgba(135, 90, 123, 0.12);
+}

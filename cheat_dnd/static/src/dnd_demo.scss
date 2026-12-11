@@ -1,0 +1,63 @@
+/*
+ * Styles of the DnD showcase action (dnd_demo.js / dnd_demo.xml).
+ * Colors come from the tokens in variables.scss (light) or variables.dark.scss (dark).
+ */
+
+.o_dnd_showcase {
+    background-color: var(--o-cheat-bg-app);
+    color: var(--o-cheat-text-primary);
+
+    .dnd-item {
+        cursor: grab;
+        background-color: var(--o-cheat-dnd-bg);
+
+        &:active {
+            cursor: grabbing;
+        }
+    }
+
+    .dnd-pointer-list {
+        touch-action: none; // Prevents mobile browser scrolling during pointer drag
+    }
+
+    .dnd-pointer-active {
+        position: relative;
+        background-color: var(--o-cheat-dnd-active-bg) !important;
+        border-color: var(--o-cheat-dnd-active-border) !important;
+    }
+
+    .dnd-footer {
+        display: flex;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .dnd-trash-zone {
+        flex: 1 1 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 44px;
+        border: 2px dashed var(--o-cheat-border-control);
+        border-radius: 6px;
+        color: var(--o-cheat-text-muted);
+        font-size: 13px;
+        user-select: none;
+        transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, color 0.15s ease-in-out;
+
+        // Children must not receive dragleave/pointer events, or the highlight
+        // flickers while the cursor crosses the icon and the label.
+        > * {
+            pointer-events: none;
+        }
+
+        &.dnd-trash-active {
+            background-color: var(--o-cheat-dnd-active-bg);
+            border-color: var(--o-cheat-dnd-active-border);
+            border-style: solid;
+            color: var(--o-cheat-dnd-active-border);
+            font-weight: 600;
+        }
+    }
+}

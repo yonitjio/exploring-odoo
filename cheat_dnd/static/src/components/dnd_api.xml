@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Demo 1: native HTML5 DnD (draggable=true + dragover/drop). Logic: dnd_api.js. -->
+    <t t-name="cheat_dnd.DndApi">
+        <div class="card h-100 shadow-sm">
+            <div class="card-header">
+                <h5 class="mb-0">1. Drag &amp; Drop API</h5>
+                <small>Native draggable="true" + dragover / drop</small>
+            </div>
+            <div class="card-body">
+                <div class="list-group">
+                    <t t-foreach="this.state.todos" t-as="todo" t-key="todo.id">
+                        <div
+                            class="list-group-item d-flex align-items-center justify-content-between dnd-item"
+                            draggable="true"
+                            t-att-class="{ 'dnd-pointer-active shadow': this.state.draggingIndex === todo_index }"
+                            t-on-dragstart="(ev) => this.onDragStart(ev, todo_index)"
+                            t-on-dragover="(ev) => this.onDragOver(ev)"
+                            t-on-drop="(ev) => this.onDrop(ev, todo_index)"
+                            t-on-dragend="this.onDragEnd"
+                        >
+                            <div class="d-flex align-items-center gap-2">
+                                <input
+                                    type="checkbox"
+                                    class="form-check-input mt-0"
+                                    t-att-checked="todo.done"
+                                    t-on-change="() => this.toggleDone(todo)"
+                                />
+                                <span
+                                    t-att-class="{ 'text-decoration-line-through text-muted': todo.done }"
+                                    t-out="todo.title"
+                                />
+                            </div>
+                            <span class="badge bg-light text-dark border">#<t t-out="todo_index + 1"/></span>
+                        </div>
+                    </t>
+                </div>
+            </div>
+            <div class="card-footer dnd-footer">
+                <div
+                    class="dnd-trash-zone"
+                    t-att-class="{ 'dnd-trash-active': this.state.trashActive }"
+                    t-on-dragover="(ev) => this.onTrashDragOver(ev)"
+                    t-on-dragleave="() => this.onTrashDragLeave()"
+                    t-on-drop="(ev) => this.onTrashDrop(ev)"
+                >
+                    <i class="fa fa-trash-o"/> Drop here to delete
+                </div>
+                <button
+                    type="button"
+                    class="btn btn-sm btn-outline-secondary"
+                    t-on-click="() => this.reset()"
+                >Reset</button>
+            </div>
+        </div>
+    </t>
+</templates>
