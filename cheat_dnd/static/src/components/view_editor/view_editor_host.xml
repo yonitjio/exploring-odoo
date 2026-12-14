@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- Renders the editor only while it is open: closing unmounts it and
+        throws the edited architecture away. -->
+    <t t-name="cheat_dnd.ViewEditorHost">
+        <t t-if="this.ve.open">
+            <ViewEditor/>
+        </t>
+    </t>
+</templates>

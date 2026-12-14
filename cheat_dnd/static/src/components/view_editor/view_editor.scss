@@ -1,0 +1,306 @@
+/*
+ * Styles of the drag-and-drop view editor (dnd_view_editor.js / .xml).
+ * Colors come from the tokens in variables.scss (light) or variables.dark.scss (dark).
+ */
+
+// Define a mixin for custom scrollbars
+@mixin custom-scrollbar($width: 8px, $thumb-color: #999, $track-color: #f1f1f1, $radius: 4px) {
+    // 1. Standard Properties (Firefox)
+    scrollbar-width: thin; // Options: auto, thin, none
+    scrollbar-color: $thumb-color $track-color; // thumb color followed by track color
+
+    // 2. WebKit Pseudo-elements (Chrome, Safari, Edge, Opera)
+    &::-webkit-scrollbar {
+        width: $width; // Width for vertical scrollbars
+        height: $width; // Height for horizontal scrollbars
+    }
+
+    &::-webkit-scrollbar-track {
+        background: $track-color;
+        border-radius: $radius;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: $thumb-color;
+        border-radius: $radius;
+        border: 2px solid $track-color; // Creates padding around the thumb
+
+        // SCSS Nesting for hover state
+        &:hover {
+            background: darken($thumb-color, 15%); // Darkens the thumb on hover
+        }
+    }
+}
+
+.o_ved_systray {
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.o_ved {
+    position: fixed;
+    inset: 0;
+    // Above the web client navbar and its dialogs: the editor covers everything.
+    z-index: 1200;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--o-cheat-bg-app);
+    color: var(--o-cheat-text-primary);
+}
+
+/* Top navbar */
+
+.o_ved_navbar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 16px;
+    background-color: var(--o-cheat-bg-surface);
+    border-bottom: 1px solid var(--o-cheat-border-alpha-strong);
+}
+
+.o_ved_title {
+    h5 {
+        margin: 0 0 2px;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--o-cheat-text-strong);
+    }
+
+    small {
+        display: block;
+        font-size: 12px;
+        color: var(--o-cheat-text-muted);
+    }
+}
+
+.o_ved_hint {
+    flex: 1 1 auto;
+    font-size: 12px;
+    color: var(--o-cheat-text-muted);
+}
+
+.o_ved_close {
+    height: 32px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 4px;
+    background-color: var(--o-cheat-primary);
+    color: var(--o-cheat-text-inverse);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+        background-color: var(--o-cheat-primary-hover);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--o-cheat-primary);
+        outline-offset: 2px;
+    }
+}
+
+.o_ved_error {
+    margin: 12px 16px 0;
+    padding: 10px 12px;
+    border: 1px solid var(--o-cheat-error-border);
+    border-left: 4px solid var(--o-cheat-error-accent);
+    border-radius: 4px;
+    background-color: var(--o-cheat-error-bg);
+    color: var(--o-cheat-error-text);
+    font-size: 13px;
+    white-space: pre-wrap;
+}
+
+/* Layout */
+
+.o_ved_body {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+}
+
+/* Palette */
+
+.o_ved_palette {
+    @include custom-scrollbar($width: 4px,
+        $thumb-color: $o-community-color,
+        $track-color: transparent,
+        $radius: 2px);
+
+    flex: 0 0 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 0;
+    padding: 0px;
+    padding-top: 5px;
+    background-color: var(--o-cheat-bg-surface);
+    border-right: 1px solid var(--o-cheat-border-alpha-strong);
+}
+
+.o_ved_search {
+    padding: 5px;
+    margin: 5px 10px 5px 10px;
+    border: 1px solid var(--o-cheat-border-control);
+    background-color: var(--o-cheat-bg-surface);
+}
+
+.o_ved_chips {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px;
+    flex: 1 1 auto;
+    overflow: auto;
+}
+
+.o_ved_chip {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px 10px;
+    border: 1px solid var(--o-cheat-border-pill);
+    border-radius: 4px;
+    background-color: var(--o-cheat-bg-subtle);
+    cursor: grab;
+    user-select: none;
+    // Stops the browser from scrolling or panning during a pointer drag.
+    touch-action: none;
+
+    &:hover {
+        border-color: var(--o-cheat-primary);
+    }
+
+    &.o_ved_chip_dragging {
+        border-color: var(--o-cheat-dnd-active-border);
+        background-color: var(--o-cheat-dnd-active-bg);
+    }
+
+    &.o_ved_chip_disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+
+        &:hover {
+            border-color: var(--o-cheat-border-pill);
+        }
+    }
+}
+
+.o_ved_chip_label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--o-cheat-text-strong);
+}
+
+.o_ved_chip_meta {
+    display: flex;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--o-cheat-text-muted);
+
+    code {
+        color: var(--o-cheat-text-label);
+    }
+}
+
+/* Canvas: layer A (view) under layer B (overlay) */
+
+.o_ved_canvas {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: auto;
+    padding: 16px;
+}
+
+.o_ved_stage {
+    position: relative;
+    min-height: 100%;
+    margin: 0 auto;
+}
+
+.o_ved_view_layer {
+    user-select: none;
+}
+
+.o_ved_overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1100;
+    background: transparent;
+}
+
+.o_ved_hover {
+    position: absolute;
+    pointer-events: none;
+    box-sizing: border-box;
+    outline: 1px solid var(--o-cheat-primary);
+    outline-offset: -1px;
+    background-color: var(--o-cheat-dnd-active-bg);
+}
+
+.o_ved_hover_label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 0 4px;
+    background-color: var(--o-cheat-primary);
+    color: var(--o-cheat-text-inverse);
+    font-size: 10px;
+    line-height: 14px;
+    white-space: nowrap;
+}
+
+.o_ved_indicator {
+    position: absolute;
+    pointer-events: none;
+    box-sizing: border-box;
+    transition: top 0.04s ease-out, left 0.04s ease-out, width 0.04s ease-out,
+        height 0.04s ease-out;
+}
+
+.o_ved_indicator_line {
+    border-radius: 2px;
+    background-color: var(--o-cheat-primary);
+}
+
+.o_ved_indicator_box {
+    outline: 2px dashed var(--o-cheat-primary);
+    outline-offset: -2px;
+    background-color: var(--o-cheat-dnd-active-bg);
+}
+
+/* Drag ghost */
+
+.o_ved_ghost {
+    position: fixed;
+    z-index: 1300;
+    pointer-events: none;
+    transform: translate(12px, 12px);
+    padding: 4px 10px;
+    border-radius: 4px;
+    background-color: var(--o-cheat-primary);
+    color: var(--o-cheat-text-inverse);
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: 0 2px 6px var(--o-cheat-shadow-card);
+}
+
+@media (max-width: 991.98px) {
+    .o_ved_body {
+        flex-direction: column;
+    }
+
+    .o_ved_palette {
+        flex: 0 0 auto;
+        max-height: 35%;
+        border-right: 0;
+        border-bottom: 1px solid var(--o-cheat-border-alpha-strong);
+    }
+}

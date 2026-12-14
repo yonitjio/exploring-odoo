@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- Full-screen editor: top navbar, field palette, canvas.
+        Canvas = layer A (the real, untouched Odoo view) under layer B (a
+        transparent overlay that blocks the form and draws the drop indicator). -->
+    <t t-name="cheat_dnd.ViewEditor">
+        <div class="o_ved">
+            <div class="o_ved_navbar">
+                <div class="o_ved_title">
+                    <h5>View editor</h5>
+                    <small t-out="this.subtitle"/>
+                </div>
+                <span class="o_ved_hint">Drag a field from the left onto the form. Nothing is saved.</span>
+                <button type="button" class="o_ved_close" t-on-click="() => this.close()">Close editor</button>
+            </div>
+
+            <div class="o_ved_error" t-if="this.state.error" t-out="this.state.error"/>
+
+            <div class="o_ved_body">
+                <aside class="o_ved_palette">
+                    <input type="search" class="o_ved_search" placeholder="Filter fields"
+                        t-model.proxy="this.state.filter"/>
+                    <div class="o_ved_chips">
+                        <t t-foreach="this.visibleFields" t-as="field" t-key="field.name">
+                            <div class="o_ved_chip"
+                                t-att-class="{ 'o_ved_chip_disabled': this.isDisabled(field), 'o_ved_chip_dragging': this.isDragging(field) }"
+                                t-att-title="this.chipTitle(field)"
+                                t-on-pointerdown="(ev) => this.onChipPointerDown(ev, field)"
+                                t-on-pointermove="(ev) => this.onChipPointerMove(ev)"
+                                t-on-pointerup="(ev) => this.onChipPointerUp(ev)"
+                                t-on-pointercancel="(ev) => this.onChipPointerCancel(ev)"
+                                t-on-lostpointercapture="(ev) => this.onChipPointerCancel(ev)">
+                                <span class="o_ved_chip_label" t-out="field.label"/>
+                                <span class="o_ved_chip_meta">
+                                    <code t-out="field.name"/>
+                                    <span t-out="field.type"/>
+                                </span>
+                            </div>
+                        </t>
+                    </div>
+                </aside>
+
+                <div class="o_ved_canvas" t-ref="this.canvasRef">
+                    <div class="o_ved_stage" t-ref="this.stageRef">
+                        <!-- Layer A: untouched real Odoo view -->
+                        <div class="o_ved_view_layer"
+                            t-ref="this.viewContainerRef"
+                            t-on-focusin.capture="(ev) => this.onUnderlyingFocusIn(ev)">
+                            <t t-if="this.state.ready">
+                                <View t-key="this.state.viewVersion" t-props="this.state.viewProps"/>
+                            </t>
+                        </div>
+
+                        <!-- Layer B: transparent overlay, draws the drop indicator -->
+                        <div class="o_ved_overlay"
+                            t-if="this.state.ready"
+                            t-on-pointerdown.capture.prevent.stop=""
+                            t-on-click.capture.prevent.stop=""
+                            t-on-dblclick.capture.prevent.stop=""
+                            t-on-pointermove="(ev) => this.onOverlayPointerMove(ev)"
+                            t-on-pointerleave="() => this.clearHover()">
+                            <div t-if="this.state.hover" class="o_ved_hover" t-att-style="this.hoverStyle">
+                                <span class="o_ved_hover_label" t-out="this.state.hover.label"/>
+                            </div>
+                            <div t-if="this.state.indicator"
+                                class="o_ved_indicator"
+                                t-att-class="this.state.indicator.kind === 'line' ? 'o_ved_indicator_line' : 'o_ved_indicator_box'"
+                                t-att-style="this.indicatorStyle"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Follows the cursor while a chip is dragged -->
+            <div class="o_ved_ghost" t-if="this.state.dragging"
+                t-att-style="this.ghostStyle" t-out="this.state.dragging.label"/>
+        </div>
+    </t>
+</templates>

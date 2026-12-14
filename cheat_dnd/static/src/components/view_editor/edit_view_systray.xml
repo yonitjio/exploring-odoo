@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- Systray entry: opens the editor on the current form view. -->
+    <t t-name="cheat_dnd.EditViewSystray">
+        <div class="o_nav_entry" t-if="this.state.visible">
+            <div class="o_ved_systray gap-1"
+                role="button" tabindex="0" title="Edit this form view (demo)"
+                t-on-click="() => this.openEditor()">
+                <i class="oi" data-icon="design_services"/>
+                <span>Edit view</span>
+            </div>
+        </div>
+    </t>
+</templates>
